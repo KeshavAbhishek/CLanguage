@@ -2,237 +2,136 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Foundation:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://kit.fontawesome.com/477be79e6e.js" crossorigin="anonymous"></script>
     <link rel="shortcut icon" href="./logoPS2.ico" type="image/x-icon">
     <title>PS Notes PDF</title>
     <style>
-        *{
-            padding: 0;
-            margin: 0;
-            box-sizing: border-box;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            display: flex;
+            background: #0d0d0d;
+            color: #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            overflow: hidden;
         }
-        body{
+
+        #indexFile {
+            width: 300px;
+            min-width: 300px;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 24px 16px;
+            border-right: 1px solid #1e1e1e;
+            background: #111;
+        }
+
+        #indexFile::-webkit-scrollbar { width: 4px; }
+        #indexFile::-webkit-scrollbar-thumb { background: #e63946; border-radius: 4px; }
+
+        .heading {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #e63946;
+            padding: 8px 12px 12px;
+        }
+
+        .nonHref {
             display: flex;
             align-items: center;
-            justify-content: space-evenly;
-            flex-direction: row;
-        }
-
-        body::-webkit-scrollbar{
-            background-color: transparent;
-            border-radius: 20px;
-            width: 10px;
-        }
-
-        body::-webkit-scrollbar-thumb{
-            background-color: red;
-            border-radius: 20px;
-        }
-
-        .nonHref{
-            text-align: center;
-            font-weight: bolder;
-            font-size: 1.5rem;
-            font-family: 'Edu NSW ACT Foundation', cursive;
-            border: 5px solid red;
-            padding: 10px;
-            margin: 20px 0;
-            border-radius: 15px;
-            background: pink;
-            /* width: 80vw; */
-            color: #000;
-            transition: all 0.5s ease-in-out;
-            position: relative;
-            z-index: 0;
-            width: 25vw;
-            cursor: pointer;
-        }
-
-        iframe{
-            width: 65%;
-            height: 90vh;
+            gap: 12px;
+            padding: 12px 14px;
+            margin-bottom: 6px;
             border-radius: 10px;
-            /* transition: all 0.5s ease-in-out; */
-            border: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #aaa;
         }
 
-        h1{
-            padding: 10px 0;
+        .nonHref:hover { background: #1a1a1a; color: #fff; }
+
+        .nonHref.active {
+            background: #1e0f0f;
+            border-color: #e63946;
+            color: #fff;
         }
 
-        .heading{
-            padding: 10px 0;
-            /* width: 95%; */
-            text-align: center;
-            font-weight: bolder;
-            font-size: 5.5em;
-            text-decoration: underline;
-            color: red;
-        }
+        .nonHref i { font-size: 1rem; color: #e63946; flex-shrink: 0; }
 
-        i{
-            font-size: 5em;
-            margin-top: 10px;
-        }
+        .nonHref h1 { font-size: 0.9rem; font-weight: 600; }
 
-        @media only screen and (max-width:700px){
-            .nonHref{
-                width: 80vw;
-            }
+        .divider { height: 1px; background: #1e1e1e; margin: 16px 0; }
 
-            .heading{
-                font-size: 3rem;
-                text-align: center;
-            }
-
-            iframe{
-                display: none;
-            }
-
-            #indexFile{
-                min-width: 100%;
-                display: flex;
-                align-items: center;
-                flex-direction: column;
-                min-height: 100vh;
-                padding-right: 0px !important;
-            }
-
-            #indexFile::-webkit-scrollbar{
-                display: none;
-            }
-        }
-
-        #indexFile{
+        iframe {
+            flex: 1;
             height: 100vh;
-            width: min-content;
-            overflow: scroll;
-            padding-right: 20px;
-            overflow-x: hidden;
+            border: none;
+            background: #0d0d0d;
         }
 
-        #indexFile::-webkit-scrollbar{
-            background-color: pink;
-            border-radius: 20px;
-            width: 10px;
+        @media (max-width: 700px) {
+            body { flex-direction: column; overflow: auto; height: auto; }
+            #indexFile { width: 100%; min-width: unset; height: auto; border-right: none; border-bottom: 1px solid #1e1e1e; }
+            .nonHref { width: 100%; }
+            iframe { display: none; }
         }
-
-        #indexFile::-webkit-scrollbar-thumb{
-            background-color: red;
-            border-radius: 20px;
-        }
-
     </style>
 </head>
 <body>
     <div id="indexFile">
+        <div class="heading">PS Notes</div>
 
-        <div class="heading">PS NOTES</div>
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Experiment 1</h1>
-        </div>
-        
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Experiment 2</h1>
-        </div>
-        
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Experiment 3</h1>
-        </div>
-        
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Experiment 4</h1>
-        </div>
-        
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Experiment 5</h1>
-        </div>
-        
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Experiment 6</h1>
-        </div>
-        
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Experiment 7</h1>
-        </div>
-        
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Experiment 8</h1>
-        </div>
-        
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Experiment 9</h1>
-        </div>
-        
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Experiment 10</h1>
-        </div>
-        
-        <br><br>
-        <div class="heading">PS Theory Assignment</div>
-        <br><br>
-        
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Theory Assignment 1</h1>
-        </div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Experiment 1</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Experiment 2</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Experiment 3</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Experiment 4</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Experiment 5</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Experiment 6</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Experiment 7</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Experiment 8</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Experiment 9</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Experiment 10</h1></div>
 
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Theory Assignment 2</h1>
-        </div>
+        <div class="divider"></div>
+        <div class="heading">Theory Assignments</div>
 
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Theory Assignment 4</h1>
-        </div>
-
-        <div class="nonHref">
-            <i class="fa-regular fa-file-lines"></i><h1>Theory Assignment 5</h1>
-        </div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Theory Assignment 1</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Theory Assignment 2</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Theory Assignment 4</h1></div>
+        <div class="nonHref"><i class="fa-regular fa-file-lines"></i><h1>Theory Assignment 5</h1></div>
     </div>
-    <iframe src="" frameborder="0" id="showFile"></iframe>
-    <a href="" download="file.pdf" id="link"></a>
+
+    <iframe id="showFile"></iframe>
+    <a id="link" style="display:none"></a>
 
     <script defer>
-        var screen = document.getElementById("showFile");
+        const screen = document.getElementById("showFile");
+        const link = document.getElementById("link");
+        const files = ["C Exp 1.pdf","C Exp 2.pdf","C Exp 3.pdf","C Exp 4.pdf","C Exp 5.pdf","C Exp 6.pdf","C Exp 7.pdf","C Exp 8.pdf","C Exp 9.pdf","C Exp 10.pdf","C TA-1.pdf","C TA - 2.pdf","C TA - 4.pdf","C TA - 5.pdf"];
+        const base = "./Assignment C Pdf Text/";
+        const cards = document.querySelectorAll(".nonHref");
 
-        var files = Array("C Exp 1.pdf", "C Exp 2.pdf", "C Exp 3.pdf", "C Exp 4.pdf", "C Exp 5.pdf", "C Exp 6.pdf", "C Exp 7.pdf", "C Exp 8.pdf", "C Exp 9.pdf", "C Exp 10.pdf", "C TA-1.pdf", "C TA - 2.pdf", "C TA - 4.pdf", "C TA - 5.pdf");
-
-        var fileLocation = Array("./Assignment C Pdf Text/C Exp 1.pdf", "./Assignment C Pdf Text/C Exp 2.pdf", "./Assignment C Pdf Text/C Exp 3.pdf", "./Assignment C Pdf Text/C Exp 4.pdf", "./Assignment C Pdf Text/C Exp 5.pdf", "./Assignment C Pdf Text/C Exp 6.pdf", "./Assignment C Pdf Text/C Exp 7.pdf", "./Assignment C Pdf Text/C Exp 8.pdf", "./Assignment C Pdf Text/C Exp 9.pdf", "./Assignment C Pdf Text/C Exp 10.pdf", "./Assignment C Pdf Text/C TA-1.pdf", "./Assignment C Pdf Text/C TA - 2.pdf", "./Assignment C Pdf Text/C TA - 4.pdf", "./Assignment C Pdf Text/C TA - 5.pdf");
-
-        // for (const iterator of files) {
-        //     screen.src=`./Assignment C Pdf Text/${iterator}`;
-        // }
-
-        var data = document.getElementsByClassName("nonHref");
-
-        var pos = 0;
-        
-        for (let index = 0; index < data.length; index++) {
-            const element = data[index];
-            element.addEventListener("click", (e)=>{
-                if(document.getElementsByTagName('html')[0].clientWidth>700){
-
-                    screen.src=`./Assignment C Pdf Text/${files[index]}`;
-                    element.style.filter="invert(1)";
-                    pos = index;
-                    for (let i = 0; i < data.length; i++) {
-                        const ele = data[i];
-                        if(i!=pos){
-                            ele.style.filter="invert(0)";
-                        }
-                    }
-                }
-                else{
-                    document.getElementById("link").href=`${fileLocation[index]}`;
-                    document.getElementById("link").download=`${fileLocation[index].split('/')[2]}`;
-                    document.getElementById("link").click();
+        cards.forEach((el, i) => {
+            el.addEventListener("click", () => {
+                if (document.documentElement.clientWidth > 700) {
+                    screen.src = base + files[i];
+                    cards.forEach((c, j) => c.classList.toggle("active", i === j));
+                } else {
+                    link.href = base + files[i];
+                    link.download = files[i];
+                    link.click();
                 }
             });
-        }
+        });
     </script>
 </body>
 </html>
